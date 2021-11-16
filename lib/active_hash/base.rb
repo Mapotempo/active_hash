@@ -171,19 +171,6 @@ module ActiveHash
 
       private :add_to_record_index
 
-      def unique_record(attributes)
-        if attributes[:id] && record_index.has_key?(attributes[:id])
-          record = @records[record_index[attributes[:id]]]
-          if record.attributes == attributes
-            record
-          else
-            raise IdError.new("Duplicate ID found for record #{attributes.inspect}")
-          end
-        else
-          new(attributes)
-        end
-      end
-
       def validate_unique_id(record)
         raise IdError.new("Duplicate ID found for record #{record.attributes.inspect}") if record_index.has_key?(record.id)
       end
@@ -191,7 +178,8 @@ module ActiveHash
       private :validate_unique_id
 
       def create(attributes = {})
-        record = unique_record(attributes)
+        record = new(attributes)
+        validate_unique_id(record)
         record.save
         mark_dirty
         record
@@ -200,7 +188,8 @@ module ActiveHash
       alias_method :add, :create
 
       def create!(attributes = {})
-        record = unique_record(attributes)
+        record = new(attributes)
+        validate_unique_id(record)
         record.save!
         record
       end

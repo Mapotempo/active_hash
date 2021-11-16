@@ -1449,12 +1449,6 @@ describe ActiveHash, "Base" do
       expect { Country.create({:id => 1}) }.to raise_error(ActiveHash::IdError, 'Duplicate ID found for record {:id=>1}')
     end
 
-    it 'return the pre-existing record if identical' do
-      country1 = Country.new :id => 1, :name => "foo"
-      country = Country.create({:id => 1, :name => "foo"})
-      expect(country.id).to eq(country1.id)
-      expect(country.name).to eq(country1.name)
-    end
   end
 
   describe "#valid?" do
